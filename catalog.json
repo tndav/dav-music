@@ -1,0 +1,16 @@
+---
+layout: null
+---
+[
+{%- assign accepted = ".mp3,.m4a,.wav,.ogg,.aac,.flac,.opus,.webm" | split: "," -%}
+{%- assign first_track = true -%}
+{%- for file in site.static_files -%}
+  {%- assign ext = file.extname | downcase -%}
+  {%- assign prefix = file.path | slice: 0, 7 -%}
+  {%- if prefix == "/music/" and accepted contains ext -%}
+    {%- unless first_track -%},{%- endunless -%}
+    {"file": {{ file.path | remove_first: "/" | jsonify }}}
+    {%- assign first_track = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]
